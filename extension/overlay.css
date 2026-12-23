@@ -1,0 +1,85 @@
+/* overlay.css — styles for the block overlay.
+ *
+ * These styles are injected INSIDE the overlay's shadow DOM, so the page's
+ * own CSS can't touch them and they can't leak out into the page. */
+
+.sb-overlay {
+  position: fixed;
+  inset: 0; /* top/right/bottom/left: 0 — cover the whole viewport */
+  z-index: 2147483647; /* max 32-bit int — nothing stacks above this */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 14, 24, 0.97);
+  font-family: system-ui, sans-serif;
+  color: #fff;
+}
+
+.sb-card {
+  max-width: 420px;
+  padding: 40px;
+  text-align: center;
+}
+
+.sb-emoji {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.sb-heading {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.sb-topic {
+  font-size: 15px;
+  color: #a8b3cf;
+  margin: 0 0 20px;
+}
+
+.sb-topic strong {
+  color: #7ee787;
+}
+
+.sb-reason {
+  font-size: 14px;
+  color: #8b949e;
+  font-style: italic;
+  margin: 0 0 28px;
+}
+
+.sb-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.sb-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sb-btn-back {
+  background: #238636;
+  color: #fff;
+}
+
+.sb-btn-back:hover {
+  background: #2ea043;
+}
+
+.sb-btn-dismiss {
+  background: transparent;
+  color: #8b949e;
+  border: 1px solid #30363d;
+}
+
+.sb-btn-dismiss:hover {
+  color: #c9d1d9;
+  border-color: #8b949e;
+}

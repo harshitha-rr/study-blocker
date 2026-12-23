@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Real environment file — holds the API key when we switch to Anthropic.
+# Only .env.example belongs in git.
+.env
+server/.env
+
+# macOS noise
+.DS_Store

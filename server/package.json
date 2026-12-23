@@ -1,0 +1,15 @@
+{
+  "name": "study-blocker-server",
+  "version": "0.1.0",
+  "description": "Local proxy server for the Study Blocker extension. Decides page relevance via a local Ollama model or the Anthropic API.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}

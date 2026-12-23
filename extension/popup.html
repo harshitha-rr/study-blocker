@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    /* Popup windows size themselves to their content; give it a fixed width
+       so it doesn't render as a tiny sliver. */
+    body {
+      width: 300px;
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+    }
+
+    h1 {
+      font-size: 15px;
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      font-size: 13px;
+      margin: 18px 0 6px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      color: #555;
+    }
+
+    #topic {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    #toggle {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      color: white;
+      background: #1a7f37; /* green = "start" */
+    }
+
+    /* When a session is running the button becomes the stop button. */
+    #toggle.active {
+      background: #c93c37; /* red = "stop" */
+    }
+
+    #status {
+      margin-top: 10px;
+      color: #555;
+      min-height: 1em;
+    }
+
+    /* --- allowlist editor --- */
+    #allowlist {
+      list-style: none;
+      margin: 0 0 8px;
+      padding: 0;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+
+    #allowlist li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 0;
+      color: #333;
+      font-size: 13px;
+    }
+
+    #allowlist button {
+      border: none;
+      background: none;
+      color: #c93c37;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 0 4px;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    #newDomain {
+      flex: 1;
+      padding: 5px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    #addDomain {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 4px;
+      background: #0969da;
+      color: white;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #888;
+      margin: 4px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Study Blocker</h1>
+
+  <label for="topic">What are you studying?</label>
+  <input id="topic" type="text" placeholder="e.g. CPU scheduling algorithms">
+
+  <button id="toggle">Start session</button>
+
+  <p id="status"></p>
+
+  <h2>Always-allowed sites</h2>
+  <ul id="allowlist"></ul>
+  <div class="add-row">
+    <input id="newDomain" type="text" placeholder="e.g. wikipedia.org">
+    <button id="addDomain">Add</button>
+  </div>
+  <p class="hint">These sites are never checked or blocked.</p>
+
+  <!-- MV3 CSP forbids inline <script> in extension pages; must be a file. -->
+  <script src="popup.js"></script>
+</body>
+</html>
